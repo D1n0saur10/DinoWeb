@@ -73,3 +73,5 @@ GET /admin\..\secret HTTP/1.1
 GET /admin%5c..%5csecret HTTP/1.1
 GET /admin. HTTP/1.1
 ```
+## Link Util.
+https://github.com/grrrdog/weird_proxies
