@@ -349,10 +349,14 @@ a'.jpg
   <g id="-1&apos; AND (SELECT 1 FROM (SELECT(SLEEP(10)))x) -- -"></g>
 </svg>
 ```
-**`⃤⃞⃟⃤`** Links.
+**`⃤⃞⃟⃤`** Links Utiles.
 
 https://community.owasp.org/attacks/SQL_Injection_Bypassing_WAF
 
 https://www.slideshare.net/slideshow/advanced-sql-injection-eng/2532493
 
 https://www.slideshare.net/slideshow/sql-injection-bypassing-hand-book-blackrose/53458597
+
+https://www.slideshare.net/slideshow/waf-bypassing-techniques/64302972
+
+https://www.slideshare.net/slideshow/waf-bypass-techniques-using-http-standard-and-web-servers-behaviour/104553423
