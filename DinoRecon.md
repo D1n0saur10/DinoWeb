@@ -79,13 +79,75 @@ site:target.com intext:"error" OR intext:"warning" OR intext:"exception" OR inte
 * Rutas
 * Api keys
 * Control de acceso
-# Un ejemplo para extraer urls.
-const regex = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/(?:[A-Za-z0-9.-]+(?::[A-Za-z0-9.-]+)?@)?(?:(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}|(?:\d{1,3}\.){3}\d{1,3})(?:\:\d{1,5})?(?:\/[^\s?#]*)?(?:\?[^\s#]*)?(?:\#[^\s]*)?|\b(?:25[0-5]|2[0-4]\d|1?\d{1,2})(?:\.(?:25[0-5]|2[0-4]\d|1?\d{1,2})){3}\b/gi;
+-----------------------------------------------------------------------
+# Un ejemplo para extraer data de un js usando la console.
+(() => {
+  document.getElementById("__ui_ext__")?.remove();
+  const html = document.documentElement.innerHTML;
+  const set = new Map();
+  const add = (v, t) => {
+    v = v.trim().replace(/^["'`(]+|["'`)\],;]+$/g, "");
+    if (v && !set.has(v)) set.set(v, { v, t });
+  };
+
+  const reURL = /https?:\/\/(?:[a-zA-Z0-9.-]+(?::[a-zA-Z0-9.-]+)?@)?(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?::\d{1,5})?(?:\/[^\s"'<>()[\]{}\\]*)?/gi;
+  const reEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+  const reIP = /(?<![a-zA-Z0-9._-vV])(?:25[0-5]|2[0-4]\d|1?\d{1,2})(?:\.(?:25[0-5]|2[0-4]\d|1?\d{1,2})){3}(?![a-zA-Z0-9._-])/g;
+  const reSub = /\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+(?:com|net|org|io|dev|app|co|me|info|biz|edu|gov|ai|cloud|api|tech|xyz|site|online|store|pro|uk|es|mx|ar|cl|br|de|fr|ca|jp|ru|cn)(?![a-zA-Z0-9.-])\b/gi;
+  const reEnd = /["'`]((?:\/[a-zA-Z0-9_.-]+){1,8}\/?(?:\?[^\s"'`<>]*)?)\1/g;
+
+  (html.match(reURL) || []).forEach((m) => {
+    add(m, "URL");
+    try { add(new URL(m).hostname, "Sub"); } catch {}
+  });
+  (html.match(reEmail) || []).forEach((m) => add(m, "Email"));
+  (html.match(reIP) || []).forEach((m) => add(m, "IP"));
+  (html.match(reSub) || []).forEach((m) => add(m, "Sub"));
+  for (const m of html.matchAll(reEnd)) add(m[1], "End");
+
+  const items = [...set.values()];
+  const box = document.createElement("div");
+  box.id = "__ui_ext__";
+  box.style.cssText = "position:fixed;top:16px;right:16px;width:480px;max-width:92vw;max-height:80vh;z-index:2147483647;background:#111;color:#eee;border:1px solid #333;border-radius:8px;padding:12px;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;";
+
+  box.innerHTML = `
+    <div style="display:flex;gap:6px;align-items:center;">
+      <input id="__q" placeholder="Filtrar..." style="flex:1;padding:6px 8px;border-radius:5px;border:1px solid #333;background:#1c1c1c;color:#fff;">
+      <select id="__t" style="padding:6px;border-radius:5px;border:1px solid #333;background:#1c1c1c;color:#fff;">
+        <option value="ALL">Todos</option><option value="URL">URL</option><option value="End">Endpoint</option><option value="Sub">Subdominio</option><option value="Email">Email</option><option value="IP">IP</option>
+      </select>
+      <button id="__cp" style="padding:6px 8px;border-radius:5px;border:0;background:#2563eb;color:#fff;cursor:pointer;">Copiar</button>
+      <button id="__x" style="padding:6px 8px;border-radius:5px;border:0;background:#333;color:#fff;cursor:pointer;">✕</button>
+    </div>
+    <div id="__c" style="font-size:12px;color:#aaa;"></div>
+    <div id="__l" style="overflow:auto;display:flex;flex-direction:column;gap:4px;font-family:monospace;font-size:12px;"></div>
+  `;
+  document.body.appendChild(box);
+
+  const q = box.querySelector("#__q"), t = box.querySelector("#__t"), l = box.querySelector("#__l"), c = box.querySelector("#__c");
+  const getRows = () => items.filter((x) => (t.value === "ALL" || x.t === t.value) && (!q.value.trim() || x.v.toLowerCase().includes(q.value.trim().toLowerCase()) || x.t.toLowerCase().includes(q.value.trim().toLowerCase())));
+  const draw = () => {
+    const rows = getRows();
+    c.textContent = `${rows.length} / ${items.length}`;
+    l.innerHTML = "";
+    rows.forEach((x) => {
+      const r = document.createElement("div");
+      r.style.cssText = "display:flex;justify-content:space-between;gap:8px;padding:5px 7px;background:#1b1b1b;border-radius:4px;word-break:break-all;";
+      const s = document.createElement("span"); s.textContent = x.v;
+      const b = document.createElement("span"); b.textContent = x.t; b.style.cssText = "color:#93c5fd;flex-shrink:0;";
+      r.append(s, b); l.appendChild(r);
+    });
+  };
+  box.querySelector("#__cp").onclick = () => navigator.clipboard.writeText(getRows().map((x) => x.v).join("\n"));
+  box.querySelector("#__x").onclick = () => box.remove();
+  q.oninput = t.onchange = draw;
+  draw();
+})();
 ```
 # 🦕 ꧁𓊈Recon Activo𓊉꧂
 **`⃤⃞⃟⃤`** Provocar Errores Usando Caracteres o Cambiar el Metodo.
 ```bash
-%00 %0A %0D ' " \ / ? & = # ; : , [ ] { } ( ) < > | * $ ~
+%00 %0A %0D ' " \ / ? & = ļᾨ - ; : , [ ] { } ( ) < > | * $ ~
 ------------------------------------------------------------
 OPTIONS
 TRACE
