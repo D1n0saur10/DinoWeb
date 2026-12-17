@@ -1,4 +1,8 @@
 # 🦕 ꧁𓊈Lista de Repos Sobre Ciberseguridad𓊉꧂
+
+
+https://github.com/trimstray/the-book-of-secret-knowledge
+
 https://github.com/hktalent/bug-bounty/tree/main
 
 https://github.com/Az0x7/vulnerability-Checklist
@@ -23,6 +27,8 @@ https://github.com/CheckPointSW/Evasions
 
 https://github.com/tihanyin/PSSW100AVB
 
+https://github.com/laluka/bypass-url-parser
+
 https://github.com/0xsp-SRD/mortar
 
 https://github.com/S3cur3Th1sSh1t/OffensiveVBA
@@ -34,8 +40,6 @@ https://github.com/adampielak/nuclei-templates
 https://github.com/topscoder/nuclei-wordfence-cve
 
 https://github.com/edoardottt/missing-cve-nuclei-templates
-
-https://github.com/0xacb/viewgen
 
 https://github.com/Arcanum-Sec/hack_tips/blob/main/403bypass.md
 
@@ -50,6 +54,22 @@ https://github.com/microsoft/restler-fuzzer
 https://github.com/Bo0oM/WAF-bypass-Cheat-Sheet
 
 https://github.com/wallarm/
+
+https://github.com/BishopFox
+
+https://github.com/pk-fr/yakpro-po
+
+https://github.com/sindresorhus/awesome-nodejs
+
+https://github.com/ziadoz/awesome-php
+
+https://github.com/enaqx/awesome-pentest
+
+https://github.com/0xInfection/Awesome-WAF
+
+https://github.com/qazbnm456/awesome-web-security
+
+https://github.com/oz123/awesome-c
 
 https://github.com/iangcarroll/cookiemonster
 
